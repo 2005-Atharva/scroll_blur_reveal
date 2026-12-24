@@ -1,0 +1,9 @@
+android/
+ios/
+macos/
+windows/
+linux/
+web/
+lib/main.dart
+build/
+.dart_tool/
