@@ -11,6 +11,6 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Animation'), findsOneWidget);
+    expect(find.text('01'), findsOneWidget);
   });
 }
