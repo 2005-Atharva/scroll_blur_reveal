@@ -18,6 +18,15 @@ class Demo extends StatefulWidget {
 class _DemoState extends State<Demo> {
   bool animate = true;
   bool bottomEnabled = true;
+  final ScrollController _pageController = ScrollController();
+  final ScrollController _previewController = ScrollController();
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _previewController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +38,8 @@ class _DemoState extends State<Demo> {
           fadeColor: const Color(0xFFF7F8F5),
           enabled: bottomEnabled,
           child: ListView(
+            key: const PageStorageKey('demo-page'),
+            controller: _pageController,
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 120),
             children: [
@@ -89,6 +100,8 @@ class _DemoState extends State<Demo> {
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: (ListView(
+                  key: const PageStorageKey('bottom-preview'),
+                  controller: _previewController,
                   padding: const EdgeInsets.all(24),
                   children: const [
                     Text(

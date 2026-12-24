@@ -2,11 +2,17 @@
 
 Progressive bottom blur and blur-in reveal animations for Flutter.
 
+## Live demo
+
+Try the interactive web demo:
+
+<https://2005-Atharva.github.io/scroll_blur_reveal/>
+
 ## Installation
 
 ```yaml
 dependencies:
-  scroll_blur_reveal: ^0.1.0
+  scroll_blur_reveal: ^0.1.1
 ```
 
 ```bash
@@ -43,3 +49,10 @@ BlurReveal(
 - `fade` also affects black, grey and white containers. Set `fade: 0` to turn it off.
 - `BlurRevealText` takes plain text, not rich text.
 - Lazy lists can replay the animation when an item is rebuilt.
+
+## Performance
+
+- Bottom blur bypasses shader work when `enabled: false`.
+- The shader uses a bounded 25-sample kernel instead of high-cost full-resolution sampling.
+- Reveal widgets use repaint boundaries to isolate animation frames.
+- Individual reveal animations start only when they enter the viewport.

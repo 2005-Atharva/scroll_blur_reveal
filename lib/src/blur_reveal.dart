@@ -99,7 +99,7 @@ class _BlurRevealState extends State<BlurReveal>
   @override
   Widget build(BuildContext context) {
     if (!widget.animate || MediaQuery.disableAnimationsOf(context)) {
-      return widget.child;
+      return RepaintBoundary(child: widget.child);
     }
     return AnimatedBuilder(
       animation: _controller,
@@ -107,18 +107,20 @@ class _BlurRevealState extends State<BlurReveal>
       builder: (context, child) {
         final t = widget.curve.transform(_controller.value);
         final blur = widget.sigma * (1 - t);
-        return Transform.translate(
-          offset: Offset(0, widget.offset * (1 - t)),
-          child: Opacity(
-            opacity: t.clamp(0.0, 1.0),
-            child: ImageFiltered(
-              enabled: blur > 0.01,
-              imageFilter: ImageFilter.blur(
-                sigmaX: blur,
-                sigmaY: blur,
-                tileMode: TileMode.decal,
+        return RepaintBoundary(
+          child: Transform.translate(
+            offset: Offset(0, widget.offset * (1 - t)),
+            child: Opacity(
+              opacity: t.clamp(0.0, 1.0),
+              child: ImageFiltered(
+                enabled: blur > 0.01,
+                imageFilter: ImageFilter.blur(
+                  sigmaX: blur,
+                  sigmaY: blur,
+                  tileMode: TileMode.decal,
+                ),
+                child: child,
               ),
-              child: child,
             ),
           ),
         );

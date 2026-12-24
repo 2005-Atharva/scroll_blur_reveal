@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'dart:ui' as ui;
 import 'package:flutter_shaders/flutter_shaders.dart';
+import 'dart:ui' as ui;
 
 /// Blurs the bottom edge of [child]. The blur grows smoothly from zero.
 class BottomBlur extends StatelessWidget {
@@ -77,6 +77,7 @@ class _FallbackShaderBuilder extends StatefulWidget {
 
 class _FallbackShaderBuilderState extends State<_FallbackShaderBuilder> {
   ui.FragmentShader? _shader;
+  static ui.FragmentProgram? _cachedProgram;
 
   @override
   void initState() {
@@ -85,6 +86,13 @@ class _FallbackShaderBuilderState extends State<_FallbackShaderBuilder> {
   }
 
   Future<void> _loadShader() async {
+    final cachedProgram = _cachedProgram;
+    if (cachedProgram != null) {
+      if (!mounted) return;
+      setState(() => _shader = cachedProgram.fragmentShader());
+      return;
+    }
+
     for (final key in const [
       'packages/scroll_blur_reveal/shaders/progressive_blur.frag',
       'shaders/progressive_blur.frag',
@@ -92,6 +100,7 @@ class _FallbackShaderBuilderState extends State<_FallbackShaderBuilder> {
       try {
         final program = await ui.FragmentProgram.fromAsset(key);
         if (!mounted) return;
+        _cachedProgram = program;
         setState(() => _shader = program.fragmentShader());
         return;
       } catch (_) {

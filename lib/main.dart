@@ -36,6 +36,15 @@ class _DemoPageState extends State<DemoPage> {
   bool widgetAnimation = true;
   bool extensionAnimation = true;
   bool bottomBlurEnabled = true;
+  final ScrollController _pageController = ScrollController();
+  final ScrollController _previewController = ScrollController();
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _previewController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +60,8 @@ class _DemoPageState extends State<DemoPage> {
           fadeColor: background,
           enabled: bottomBlurEnabled,
           child: ListView(
+            key: const PageStorageKey('package-demo-page'),
+            controller: _pageController,
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 120),
             children: [
@@ -228,6 +239,8 @@ class _DemoPageState extends State<DemoPage> {
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: (ListView(
+                  key: const PageStorageKey('bottom-blur-preview'),
+                  controller: _previewController,
                   padding: const EdgeInsets.fromLTRB(24, 24, 24, 72),
                   physics: const BouncingScrollPhysics(),
                   children: const [

@@ -27,11 +27,11 @@ void main() {
     return;
   }
 
-  float spacing = sigma * 3.0 / 32.0;
+  float spacing = sigma * 3.0 / 6.0;
   vec4 color = vec4(0.0);
   float total = 0.0;
 
-  for (int i = -32; i <= 32; i++) {
+  for (int i = -6; i <= 6; i++) {
     float x = float(i) * spacing;
     float w = exp(-0.5 * x * x / (sigma * sigma));
     vec2 p = clamp(uv + uDirection * x / uSize, 0.0, 1.0);

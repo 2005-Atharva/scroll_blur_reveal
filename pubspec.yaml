@@ -1,7 +1,9 @@
 name: scroll_blur_reveal
-description: Progressive bottom-edge blur and blur-in text reveal animations for Flutter.
-version: 0.1.0
-# repository: https://github.com/YOUR_NAME/scroll_blur_reveal
+description: Smooth bottom-edge blur and blur-in reveal animations for Flutter.
+version: 0.1.1
+repository: https://github.com/2005-Atharva/scroll_blur_reveal
+issue_tracker: https://github.com/2005-Atharva/scroll_blur_reveal/issues
+homepage: https://github.com/2005-Atharva/scroll_blur_reveal
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
